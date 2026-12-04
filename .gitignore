@@ -1,0 +1,13 @@
+# Local build artifacts
+ollama-deb/
+*.deb
+*.dsc
+*.changes
+*.buildinfo
+*.tar.zst
+*.part
+.ollama-source-version
+
+# Editor/OS
+*.swp
+.DS_Store

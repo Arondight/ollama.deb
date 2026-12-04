@@ -1,0 +1,101 @@
+UNOFFICIAL PACKAGE NOTICE
+=========================
+
+This is an UNOFFICIAL, community-maintained RPM package of Ollama. It is not
+affiliated with, endorsed by, sponsored by, or approved by Ollama, Inc.,
+NVIDIA Corporation, or Advanced Micro Devices, Inc. "Ollama" is a trademark of
+Ollama, Inc.; "NVIDIA" and "CUDA" are trademarks of NVIDIA Corporation; "AMD"
+and "ROCm" are trademarks of Advanced Micro Devices, Inc. Names are used only
+to describe the origin of the software.
+
+Licensing of the bundled components
+-----------------------------------
+
+1. Ollama itself is licensed under the MIT License. See the LICENSE file.
+
+2. This package bundles NVIDIA CUDA runtime libraries (under
+   lib/ollama/cuda_v12 and lib/ollama/cuda_v13). These libraries are
+   PROPRIETARY software of NVIDIA Corporation and are NOT covered by the MIT
+   License. They are redistributed subject to the NVIDIA CUDA Toolkit End User
+   License Agreement, reproduced in the NVIDIA-CUDA-EULA.pdf license file. By
+   installing or using this package you agree to the NVIDIA EULA terms with
+   respect to those components. For the CUDA Toolkit components, only the
+   runtime libraries listed as redistributable in the NVIDIA CUDA EULA
+   (Attachment A) are included.
+
+3. The libnvfatbin library, which is not listed among the redistributable
+   components in the NVIDIA CUDA EULA (Attachment A), is excluded from this
+   package. No other bundled library has a link-time dependency on it.
+
+4. Other bundled third-party components retain their own licenses:
+
+   - MIT: llama.cpp, fmt, MLX, MLX-C, cpp-httplib, and many Go modules
+   - Apache-2.0: DLPack, XGrammar, and some Go modules
+   - BSD-2-Clause: picojson, some llama.cpp vendors, and some Go modules
+   - BSD-3-Clause / ISC: some Go modules
+   - GPL-3.0-or-later WITH GCC-exception-3.1: the bundled libgomp runtime
+
+   Their license texts are shipped under lib/ollama/*_LICENSE and
+   lib/ollama/*_NOTICE. The GPLv3 and GCC Runtime Library Exception texts for
+   libgomp are shipped as GPL-3.0.txt and GCC-RUNTIME-LIBRARY-EXCEPTION.txt
+   under /usr/share/licenses/ollama.
+
+5. The ollama-rocm supplement bundles AMD's ROCm runtime libraries. Its
+   aggregate License field is:
+
+     MIT AND Apache-2.0 WITH LLVM-exception AND BSD-3-Clause AND
+     LGPL-2.1-or-later AND LGPL-3.0-or-later AND NCSA
+
+   Components include libamd_comgr (LLVM project, Apache-2.0 WITH
+   LLVM-exception), libhsa-runtime64 (NCSA), librocsolver (BSD-3-Clause,
+   including LAPACK/MAGMA notices), libelf (elfutils, LGPL-3.0-or-later),
+   libnuma (numactl, LGPL-2.1-or-later), and MIT-licensed ROCm/HIP, libdrm,
+   rocBLAS/hipBLAS/hipBLASLt/rocRoller/roctracer/rocprofiler-register and
+   libggml-hip components. All applicable license texts and copyright notices
+   are aggregated in /usr/share/licenses/ollama-rocm/ROCM-LICENSES.txt; the
+   MIT LICENSE text is also shipped there as LICENSE.
+
+6. The ollama-mlx supplement bundles Apple MLX/MLX-C, XGrammar, NVIDIA cuDNN
+   and NCCL, GCC runtime libraries (libgfortran/libquadmath), OpenBLAS,
+   CUTLASS/CuTe and CCCL headers, and NVIDIA CUDA Toolkit headers/libraries.
+   Its aggregate License field is:
+
+     MIT AND Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-3-Clause
+     AND LGPL-2.1-or-later AND GPL-3.0-or-later WITH GCC-exception-3.1 AND
+     LicenseRef-NVIDIA-CUDA-EULA AND LicenseRef-NVIDIA-cuDNN-SLA
+
+   The CUDA Toolkit components remain under the NVIDIA CUDA EULA
+   (NVIDIA-CUDA-EULA.pdf). cuDNN is under the separate NVIDIA cuDNN Software
+   License Agreement (NVIDIA-cuDNN-SLA.txt); it is not covered by the CUDA
+   Toolkit EULA. NCCL is distributed under its Apache-2.0/BSD-3-Clause license
+   and third-party notices. The aggregated texts and notices are shipped in
+   /usr/share/licenses/ollama-mlx/MLX-LICENSES.txt, together with
+   GPL-3.0.txt, GCC-RUNTIME-LIBRARY-EXCEPTION.txt, the cuDNN SLA, the
+   CUDA EULA and the MIT LICENSE.
+
+7. The ollama-jetpack6 supplement bundles NVIDIA CUDA runtime libraries and
+   the MIT-licensed libggml-cuda; it ships LICENSE and NVIDIA-CUDA-EULA.pdf
+   under /usr/share/licenses/ollama-jetpack6/.
+
+The base package License field is expressed as:
+
+  MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND
+  GPL-3.0-or-later WITH GCC-exception-3.1 AND
+  LicenseRef-NVIDIA-CUDA-EULA
+
+to reflect that the aggregate is not purely MIT-licensed.
+
+License precedence and corrections
+----------------------------------
+
+This package is an unofficial community redistribution of the upstream Ollama
+release binaries and the third-party components bundled in those archives.
+The authoritative license terms are those published by the upstream Ollama
+project for Ollama's own code, and by each bundled component's copyright holder
+for that component. If any license identification, notice, or license file in
+this package is incomplete, outdated, or inconsistent, the applicable upstream
+license terms control. Please report any discrepancy so the package metadata and
+notices can be corrected.
+
+This statement clarifies precedence only. It does not transfer, limit, or waive
+any obligation imposed by the applicable licenses, and it is not legal advice.
