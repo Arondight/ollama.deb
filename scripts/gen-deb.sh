@@ -302,6 +302,14 @@ Comment: These files include the MIT LICENSE, the NVIDIA CUDA EULA, the GPL and
  GCC exception texts, and the NOTICE that describes the bundled third-party
  terms. See the individual files for the authoritative texts.
 
+Files: usr/share/doc/ollama-*/*
+Copyright: 2023-2026 Ollama, Inc. and contributors; NVIDIA Corporation;
+ Advanced Micro Devices, Inc.; Apple Inc.; and other third-party authors
+License: custom
+Comment: Supplement packages ship their own MIT LICENSE plus the aggregated
+ ROCm/MLX/cuDNN/CUDA license texts. See the individual files for the
+ authoritative terms.
+
 License: custom
  The bundled GPU runtime libraries and third-party components are proprietary
  or under their own terms. See usr/share/doc/ollama/NOTICE and the license

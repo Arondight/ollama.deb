@@ -20,10 +20,11 @@ supplement_license_list() {
   local manifest pattern license _files
   manifest="$(repo_root)/variants.conf"
   [ -f "$manifest" ] || die "missing variant manifest: $manifest"
-  while IFS=$'\t' read -r pattern license _files; do
+  while IFS=$'\t' read -r pattern license files; do
     case "$pattern" in "" | "#"*) continue ;; esac
     [ -n "$license" ] || die "empty License for pattern '$pattern'"
-    printf -- "  - \`%s\`: \`%s\`.\n" "$pattern" "$license"
+    [ -n "$files" ] || die "empty license file list for pattern '$pattern'"
+    printf -- "  - \`%s\`: \`%s\`; ships: %s.\n" "$pattern" "$license" "$files"
   done <"$manifest"
 }
 
@@ -47,7 +48,7 @@ Automatically built from the official [Ollama v$version]($upstream) release.
 
 > **Unofficial** community packages — not affiliated with, endorsed by, or sponsored by Ollama, Inc. or NVIDIA Corporation.
 
-### .deb packages (x86_64 / amd64 and aarch64 / arm64)
+### .deb packages (amd64 and arm64)
 
 Generic binary packages, not tied to a particular distribution release:
 

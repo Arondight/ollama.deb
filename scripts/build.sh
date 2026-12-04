@@ -184,6 +184,13 @@ main() {
 
   info "Running dpkg-buildpackage"
   local dpkg_args=(-us -uc -a "$arch")
+  # Native builds verify Build-Depends. Cross-builds cannot install the target
+  # architecture's binutils as a native Build-Depends on the host; the build
+  # tooling is installed by the caller, so skip the dependency check there.
+  if [ "$(dpkg --print-architecture)" != "$arch" ]; then
+    info "cross-build: skipping dpkg-buildpackage dependency checks (-d)"
+    dpkg_args+=(-d)
+  fi
   if [ "$mode" = source ]; then
     dpkg_args+=(-S)
   else

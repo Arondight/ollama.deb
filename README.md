@@ -55,6 +55,15 @@ Packages are written under `~/ollama-deb/DEBS/` (or the directory passed with `-
 
 The package version is `<upstream>-1` with no distribution suffix, so the same .deb is not tied to the distribution that built it. The glibc floor is derived from the upstream binary's ELF symbols, so cross-builds keep an accurate dependency.
 
+### Source package workflow
+
+```sh
+# Build a source package (.dsc) for the selected architecture:
+scripts/build.sh --source-only <version>
+```
+
+The `.dsc` is written under `~/ollama-deb/DEBS/`.
+
 ## Packages
 
 - **`ollama`** ships `/usr/bin/ollama`, the CPU/GPU runtime under `/usr/lib/ollama`, the systemd unit, and the license and documentation files.
