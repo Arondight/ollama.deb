@@ -1,0 +1,6 @@
+ollama (0.40.21-1) unstable; urgency=medium
+
+  * Build with Ollama v0.40.21.
+
+ -- 秦凡东 <shell_way@foxmail.com>  Fri, 04 Dec 2026 18:20:38 +0000
+
