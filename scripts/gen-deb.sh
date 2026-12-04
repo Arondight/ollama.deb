@@ -135,6 +135,8 @@ generate() { # version srcdir sourcetree arch
   done
 
   # control ---------------------------------------------------------------
+  # Supported baseline: Debian 12+ / Ubuntu 22.04+, all of which provide
+  # libgcc-s1 and (on amd64) libvulkan1.
   local base_dep="libc6 (>= $glibc_floor), libstdc++6, libgcc-s1, systemd"
   if [ "$arch" = amd64 ]; then base_dep+=", libvulkan1"; fi
   {
@@ -142,7 +144,7 @@ generate() { # version srcdir sourcetree arch
     echo "Section: misc"
     echo "Priority: optional"
     echo "Maintainer: 秦凡东 <shell_way@foxmail.com>"
-    echo "Build-Depends: debhelper-compat (= 13), zstd, tar"
+    echo "Build-Depends: debhelper-compat (= 13), binutils, fakeroot, zstd, tar"
     echo "Standards-Version: 4.6.2"
     echo "Rules-Requires-Root: no"
     echo "Homepage: https://github.com/ollama/ollama"
@@ -275,10 +277,14 @@ Files: *
 Copyright: 2023-2026 Ollama, Inc. and contributors
 License: MIT
 
+Files: usr/bin/ollama
+Copyright: 2023-2026 Ollama, Inc. and contributors
+License: MIT
+
 Files: usr/lib/ollama/*
 Copyright: 2023-2026 Ollama, Inc. and contributors; NVIDIA Corporation;
  Advanced Micro Devices, Inc.; Apple Inc.; and other third-party authors
-License: MIT
+License: custom
 Comment: The bundled GPU runtime is an aggregate that also includes proprietary
  NVIDIA CUDA/cuDNN components and third-party code under Apache-2.0, BSD, ISC,
  GPL-3.0-or-later with GCC-exception-3.1, ROCm/MLX and other terms. The
@@ -287,6 +293,19 @@ Comment: The bundled GPU runtime is an aggregate that also includes proprietary
  and in the upstream archives under usr/lib/ollama/*_LICENSE. libnvfatbin is
  excluded as non-redistributable. See NOTICE for the component-level breakdown
  and license precedence; the applicable upstream terms control.
+
+Files: usr/share/doc/ollama/*
+Copyright: 2023-2026 Ollama, Inc. and contributors; NVIDIA Corporation;
+ Advanced Micro Devices, Inc.; and other third-party authors
+License: custom
+Comment: These files include the MIT LICENSE, the NVIDIA CUDA EULA, the GPL and
+ GCC exception texts, and the NOTICE that describes the bundled third-party
+ terms. See the individual files for the authoritative texts.
+
+License: custom
+ The bundled GPU runtime libraries and third-party components are proprietary
+ or under their own terms. See usr/share/doc/ollama/NOTICE and the license
+ texts shipped in usr/share/doc/ollama/ for the authoritative terms.
 
 License: MIT
  Permission is hereby granted, free of charge, to any person obtaining a

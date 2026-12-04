@@ -2,7 +2,7 @@
 
 Unofficial Ollama .deb packages for **amd64** and **arm64**, built from the official upstream release binaries. Install the published packages from the GitHub Releases page, or build locally with the scripts.
 
-The packages require **glibc 2.28+** and **systemd**, and target Debian/Ubuntu-based distributions (Debian 10+ / Ubuntu 18.04+). They install with `apt` or `dpkg`.
+The packages require **glibc 2.28+** and **systemd**, and target Debian/Ubuntu-based distributions (Debian 12+ / Ubuntu 22.04+). They install with `apt` or `dpkg`.
 
 ## Install a released package
 
@@ -36,7 +36,7 @@ Install the NVIDIA driver separately; the packages bundle the CUDA runtime but n
 On a Debian/Ubuntu host:
 
 ```sh
-apt-get install build-essential dpkg-dev debhelper binutils zstd tar curl jq gawk coreutils findutils grep sed
+apt-get install build-essential dpkg-dev debhelper fakeroot binutils zstd tar curl jq gawk coreutils findutils grep sed
 ```
 
 ```sh

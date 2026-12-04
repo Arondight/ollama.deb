@@ -136,10 +136,10 @@ jobs:
           git push origin "HEAD:$GITHUB_REF_NAME"
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-  # Build once per architecture on a native Ubuntu runner. The package version
-  # has no distribution suffix, so each resulting .deb is generic. Only that
-  # arch's sources are fetched. The release publishes only the .deb packages
-  # (plus checksums).
+  # Build once per architecture in a Debian latest container on a native runner.
+  # The package version has no distribution suffix, so each resulting .deb is
+  # generic. Only that arch's sources are fetched. The release publishes only
+  # the .deb packages (plus checksums).
   build:
     needs: [check-version, prepare]
     if: needs.check-version.outputs.should_build == 'true'
@@ -152,6 +152,8 @@ jobs:
           - arch: arm64
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
+    container:
+      image: debian:latest
     env:
       VERSION: ${{ needs.check-version.outputs.version }}
       GH_TOKEN: ${{ github.token }}
@@ -159,9 +161,10 @@ jobs:
     steps:
       - name: Install build tooling
         run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential dpkg-dev debhelper binutils \
-            zstd tar curl jq gawk coreutils findutils grep sed
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential dpkg-dev \
+            debhelper fakeroot binutils zstd tar curl jq gawk coreutils findutils grep \
+            sed git ca-certificates
 
       - name: Choose scratch directory
         id: scratch
