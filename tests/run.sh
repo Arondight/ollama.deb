@@ -171,6 +171,7 @@ cl="$WORK/changelog-test"
 bash "$repo_root/scripts/record-changelog.sh" 9.9.9 "$cl" >/dev/null 2>&1 ||
   fail "record-changelog failed"
 grep -qF -- 'ollama (9.9.9-1)' "$cl" || fail "changelog entry missing version"
+grep -qF -- 'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>' "$cl" || fail "changelog bot identity is wrong"
 before="$(sha256sum "$cl")"
 bash "$repo_root/scripts/record-changelog.sh" 9.9.9 "$cl" >/dev/null 2>&1 ||
   fail "record-changelog retry failed"

@@ -21,8 +21,8 @@ fi
 
 # --- constants -------------------------------------------------------------
 UPSTREAM_REPO="ollama/ollama"
-MAINTAINER_NAME="秦凡东"
-MAINTAINER_EMAIL="shell_way@foxmail.com"
+BOT_NAME="github-actions[bot]"
+BOT_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
 
 # --- logging ---------------------------------------------------------------
 info() { printf '==> %s\n' "$*" >&2; }
@@ -88,7 +88,7 @@ changelog_header() { # version
 changelog_entry() { # version
   changelog_header "$1"
   printf '\n  * Build with Ollama v%s.\n\n' "$1"
-  printf ' -- %s <%s>  %s\n' "$MAINTAINER_NAME" "$MAINTAINER_EMAIL" \
+  printf ' -- %s <%s>  %s\n' "$BOT_NAME" "$BOT_EMAIL" \
     "$(LC_ALL=C date -u '+%a, %d %b %Y %H:%M:%S +0000')"
 }
 

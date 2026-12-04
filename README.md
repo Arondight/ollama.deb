@@ -35,7 +35,7 @@ Install the NVIDIA driver separately; the packages bundle the CUDA runtime but n
 
 ## Build locally
 
-On a Debian/Ubuntu host:
+Requirements: `build-essential`, `dpkg-dev`, `debhelper`, `fakeroot`, `binutils`, `zstd`, `tar`, `curl`, `jq`, `gawk`, `coreutils`, `findutils`, `grep`, `sed`. On Debian/Ubuntu:
 
 ```sh
 apt-get install build-essential dpkg-dev debhelper fakeroot binutils zstd tar curl jq gawk coreutils findutils grep sed
@@ -79,11 +79,11 @@ The package installs `/usr/lib/systemd/system/ollama.service`, **not enabled or 
 sudo systemctl enable --now ollama.service
 ```
 
-It runs as **root** and keeps its state under `/var/lib/ollama` (`HOME` and `OLLAMA_MODELS` point there). Your enablement choice and drop-ins under `/etc/systemd/system/ollama.service.d/` are preserved across upgrades; on removal the service is stopped and disabled while `/var/lib/ollama` and the drop-ins are kept.
+It runs as **root** and keeps its state under `/var/lib/ollama` (`HOME` and `OLLAMA_MODELS` point there). On upgrade a running service is restarted onto the new binary; your enablement choice and drop-ins under `/etc/systemd/system/ollama.service.d/` are preserved. On removal the service is stopped and disabled, while `/var/lib/ollama` and the drop-ins are kept.
 
 ## Testing
 
-The offline test suite builds fake-source packages and checks the packaging invariants. Run it on a Debian/Ubuntu host with the build tools installed:
+The offline test suite builds fake-source packages and checks the packaging invariants. Run it on a host with the build tools above:
 
 ```sh
 bash tests/run.sh

@@ -41,6 +41,9 @@ main() {
   is_archmode "$archmode" || die "bad ARCHMODE: $archmode"
   mkdir -p "$srcdir"
 
+  # Version-aware cache: invalidate stale upstream files on a version change so
+  # a new version never silently reuses an old tarball. Use build.sh --no-fetch
+  # to deliberately reuse sources you know are correct.
   invalidate_stale_sources "$srcdir" "$version"
 
   local tag="v$version"
@@ -70,7 +73,9 @@ main() {
   done <<<"$assets"
   [ -n "$selected" ] || die "nothing selected for archmode=$archmode variants=$VARIANT_FILTER"
 
-  # Validate explicitly requested variants before downloading anything.
+  # Validate explicitly requested variants before downloading anything. Without
+  # this, a standalone fetch-sources.sh call would silently fetch only the base
+  # package for a typo'd variant; build.sh catches it later only when used.
   case "$VARIANT_FILTER" in
     "" | all | none) ;;
     *)
@@ -112,6 +117,8 @@ main() {
   info "Fetching license / docs"
   fetch_file "$raw_url/LICENSE" "$srcdir/LICENSE"
   fetch_file "$raw_url/README.md" "$srcdir/README.md"
+  # Vendored locally for reproducibility (no dependency on NVIDIA's site or
+  # on a stable GCC documentation URL at build time).
   cp -f "$(repo_root)/licenses/NOTICE" "$srcdir/NOTICE"
   local manifest pattern _license files f
   manifest="$(repo_root)/variants.conf"
@@ -119,6 +126,7 @@ main() {
   while IFS=$'\t' read -r pattern _license files; do
     case "$pattern" in "" | "#"*) continue ;; esac
     for f in $files; do
+      # The Ollama LICENSE is fetched from the upstream release tag.
       if [ "$f" = "LICENSE" ]; then continue; fi
       [ -f "$(repo_root)/licenses/$f" ] ||
         die "missing vendored license file for variant '$pattern': licenses/$f"
