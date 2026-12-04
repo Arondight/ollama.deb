@@ -55,6 +55,8 @@ Generic binary packages, not tied to a particular distribution release:
 
 The packages target glibc 2.28+ Debian/Ubuntu-based distributions and install with \`apt\` or \`dpkg\`.
 
+For RPM-based distributions, see [ollama.rpm](https://github.com/Arondight/ollama.rpm).
+
 GPU-backend supplements are separate packages that depend on the base package (e.g. \`ollama-rocm\`, \`ollama-mlx\`, \`ollama-jetpack6\`), where the corresponding official tarball exists for that architecture.
 
 Checksums for every attached package are provided in \`SHA256SUMS-amd64.txt\` and \`SHA256SUMS-arm64.txt\`. Verify the download, then install the base package:

@@ -1,6 +1,6 @@
 # ollama.deb
 
-Unofficial Ollama .deb packages for **amd64** and **arm64**, built from the official upstream release binaries. Install the published packages from the GitHub Releases page, or build locally with the scripts.
+Unofficial Ollama .deb packages for **amd64** and **arm64**, built from the official upstream release binaries. Install the published packages from the GitHub Releases page, or build locally with the scripts. RPM-based distributions should use [ollama.rpm](https://github.com/Arondight/ollama.rpm).
 
 The packages require **glibc 2.28+** and **systemd**, and target Debian/Ubuntu-based distributions (Debian 12+ / Ubuntu 22.04+). They install with `apt` or `dpkg`.
 
