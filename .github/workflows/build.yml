@@ -28,7 +28,7 @@ env:
 
 jobs:
   check-version:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       version: ${{ steps.ver.outputs.version }}
       should_build: ${{ steps.gate.outputs.should_build }}
@@ -77,6 +77,8 @@ jobs:
             "$api")"
           case "$status" in
             200)
+              # A draft is the residue of a previous failed upload: rebuild and
+              # replace it rather than treating it as a completed release.
               is_draft="$(jq -r '.draft' "$body")"
               if [ "$is_draft" = "true" ]; then
                 echo "should_build=true" >> "$GITHUB_OUTPUT"
@@ -101,11 +103,12 @@ jobs:
   # Record the changelog before building so the release tag and the sources used
   # for the packages both point at a commit that already contains the current
   # entry. If a later build fails, the entry remains as a build record and is
-  # reused on the next attempt.
+  # reused on the next attempt; this is preferable to a tag whose changelog is
+  # one release behind.
   prepare:
     needs: check-version
     if: needs.check-version.outputs.should_build == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     outputs:
@@ -132,6 +135,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add changelog
           git commit -m "changelog: build with Ollama v${VERSION}"
+          # The checkout may be detached, and another push may land before this
+          # job finishes; rebase and push an explicit branch ref.
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -148,12 +153,16 @@ jobs:
       matrix:
         include:
           - arch: amd64
-            runner: ubuntu-24.04
+            runner: ubuntu-26.04
           - arch: arm64
-            runner: ubuntu-24.04-arm
+            runner: ubuntu-26.04-arm
     runs-on: ${{ matrix.runner }}
     container:
       image: debian:latest
+      # Mount the runner's /mnt (ephemeral scratch disk) when present so the
+      # scratch step below can use it if it has more free space. /mnt is not
+      # guaranteed on every runner, so the build falls back to /tmp otherwise.
+      options: -v /mnt:/mnt
     env:
       VERSION: ${{ needs.check-version.outputs.version }}
       GH_TOKEN: ${{ github.token }}
@@ -214,7 +223,7 @@ jobs:
   release:
     needs: [check-version, prepare, build]
     if: needs.check-version.outputs.should_build == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     env:
