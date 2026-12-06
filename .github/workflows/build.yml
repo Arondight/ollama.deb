@@ -1,4 +1,4 @@
-name: Build Ollama debs
+name: Build Ollama DEB packages
 
 on:
   schedule:
@@ -101,7 +101,7 @@ jobs:
           esac
 
   # Record the changelog before building so the release tag and the sources used
-  # for the packages both point at a commit that already contains the current
+  # for the DEB packages both point at a commit that already contains the current
   # entry. If a later build fails, the entry remains as a build record and is
   # reused on the next attempt; this is preferable to a tag whose changelog is
   # one release behind.
@@ -142,9 +142,9 @@ jobs:
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   # Build once per architecture in a Debian latest container on a native runner.
-  # The package version has no distribution suffix, so each resulting .deb is
+  # The package version has no distribution suffix, so each resulting DEB package is
   # generic. Only that arch's sources are fetched. The release publishes only
-  # the .deb packages (plus checksums).
+  # the DEB packages (plus checksums).
   build:
     needs: [check-version, prepare]
     if: needs.check-version.outputs.should_build == 'true'
@@ -196,10 +196,10 @@ jobs:
         with:
           ref: ${{ needs.prepare.outputs.commit }}
 
-      - name: Fetch sources and build packages
+      - name: Fetch sources and build DEB packages
         run: bash scripts/build.sh --arch "${{ matrix.arch }}" --deb-only --topdir "${{ steps.scratch.outputs.topdir }}" "$VERSION"
 
-      - name: Collect packages and checksums
+      - name: Collect DEB packages and checksums
         env:
           CI_TOPDIR: ${{ steps.scratch.outputs.topdir }}
           ARTIFACT_DIR: ${{ steps.scratch.outputs.artifact_dir }}
@@ -208,7 +208,7 @@ jobs:
           find "$CI_TOPDIR/DEBS" -name '*.deb' -exec cp -v {} "$ARTIFACT_DIR/" \;
           (cd "$ARTIFACT_DIR" && sha256sum ./*.deb > "SHA256SUMS-${{ matrix.arch }}.txt")
 
-      - name: Upload package artifacts
+      - name: Upload DEB artifacts
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: debs-${{ matrix.arch }}
@@ -246,7 +246,7 @@ jobs:
           mkdir -p "$dir"
           echo "dir=$dir" >> "$GITHUB_OUTPUT"
 
-      - name: Download built packages
+      - name: Download built DEB packages
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: debs-*
@@ -271,7 +271,7 @@ jobs:
             --title "Ollama v${VERSION}" \
             --notes-file "${{ steps.scratch.outputs.dir }}/notes.md"
 
-      - name: Upload packages and checksums
+      - name: Upload DEB packages and checksums
         run: |
           gh release upload "v${VERSION}" \
             --repo "$GITHUB_REPOSITORY" \

@@ -2,7 +2,7 @@
 # release-notes.sh — generate the GitHub Release body (Markdown) for a version.
 # Kept out of the workflow so it can be run/reviewed standalone. Prints to
 # stdout; redirect to a file and pass it to `gh release create --notes-file`.
-# The release attaches .deb packages and checksum files only; official tarballs
+# The release attaches DEB packages and checksum files only; official tarballs
 # are linked.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
@@ -42,15 +42,15 @@ main() {
   local upstream="https://github.com/$UPSTREAM_REPO/releases/tag/v$version"
 
   cat <<EOF
-## Ollama v$version — .deb packages
+## Ollama v$version — DEB packages
 
 Automatically built from the official [Ollama v$version]($upstream) release.
 
 > **Unofficial** community packages — not affiliated with, endorsed by, or sponsored by Ollama, Inc. or NVIDIA Corporation.
 
-### .deb packages (amd64 and arm64)
+### DEB packages (amd64 and arm64)
 
-Generic binary packages, not tied to a particular distribution release:
+Generic binary DEB packages, not tied to a particular distribution release:
 
 - \`ollama_$version-1_amd64.deb\` / \`ollama_$version-1_arm64.deb\`
 
@@ -81,7 +81,7 @@ Drop-in overrides under \`/etc/systemd/system/ollama.service.d/\` are preserved 
 
 ### Official binaries
 
-This release attaches the **.deb packages and checksum files only**. The \`v$version\` tag points at the prepared changelog commit used to build these packages. The official \`ollama-linux-*\` tarballs (base, ROCm, MLX and JetPack variants) are available from the upstream release linked above.
+This release attaches the **DEB packages and checksum files only**. The \`v$version\` tag points at the prepared changelog commit used to build these DEB packages. The official \`ollama-linux-*\` tarballs (base, ROCm, MLX and JetPack variants) are available from the upstream release linked above.
 
 ### Licensing / compliance notes
 
